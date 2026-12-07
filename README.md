@@ -1,32 +1,34 @@
 # Lighting Utils
 
-Small lighting utilities for Forge 1.20.1, made to go with Colorful Lighting.
+A small Forge 1.20.1 mod made to go with Colorful Lighting: vanilla's tinted glass gets a redstone `power` block state, so a resource pack can give powered and unpowered glass different light. Lighting Utils, Lively Lighting and Colorful Lighting are planned to merge into one mod.
 
-**Requires:** Minecraft 1.20.1, Forge 47.3.10+, on the server **and** every client (see below). No other mod. GPL-3.0.
+**Requires:** Minecraft 1.20.1, Forge 47.3.10+, on the server **and** every client (see below). No other mod.
 
-## What it does
+## Install
 
-- **Redstone-aware tinted glass.** Vanilla's tinted glass gets a `power` block state (0 to 15) that follows the
-  strongest redstone signal next to it, updated when a neighbour changes. Nothing changes in how the glass looks or
-  behaves by itself; the state is there for resource packs. With Colorful Lighting, a pack's `filters.json` can give
-  each power level its own light, for example glass that blocks light until it is powered:
+The jar in `mods` on both sides. There is no config.
 
-  ```json
-  {
-      "minecraft:tinted_glass": {
-          "default": "white;15",
-          "states": { "power=15": "white;0" }
-      }
-  }
-  ```
+## Features
 
-## Server and client
+### Redstone-aware tinted glass
+Tinted glass has a `power` state (0 to 15) that follows the strongest redstone signal next to it, updated when a neighbour changes. The glass looks and behaves as before by itself; the state is there for resource packs. With Colorful Lighting, `filters.json` can give each power level its own light, for glass that blocks light until it is powered:
 
-The extra block states shift the ids of every block state registered after tinted glass, so a client and a server
-must both have the mod, or neither. A strict network channel (`lightingutils:presence`) makes Forge refuse a login
-where only one side has it, with a mod-mismatch screen, instead of letting the player into a garbled world, and the
-server list marks such a server incompatible.
+```json
+{
+    "minecraft:tinted_glass": {
+        "default": "white;15",
+        "states": { "power=15": "white;0" }
+    }
+}
+```
 
-## Plans
+### Both sides or neither
+The extra block states shift the ids of every block state registered after tinted glass, so a client and a server must both have the mod, or neither. A strict network channel (`lightingutils:presence`) makes Forge refuse a login where only one side has it, with a mod-mismatch screen, and the server list marks such a server incompatible.
 
-Lighting Utils, Lively Lighting and Colorful Lighting are planned to merge into one mod. There is no config yet.
+## Building
+
+`./gradlew build` (Java 17, Forge 1.20.1); the jar lands in `build/libs`. The version history is `changelog.txt`.
+
+## Licence
+
+GPL-3.0 (`LICENSE.txt`, credits in `CREDITS.txt`).

@@ -1,0 +1,23 @@
+{
+  "minecraft:tinted_glass": {
+    "states": {
+      "power=15": "white;0",
+      "power=14": "white;1",
+      "power=13": "white;2",
+      "power=12": "white;3",
+      "power=11": "white;4",
+      "power=10": "white;5",
+      "power=9": "white;6",
+      "power=8": "white;7",
+      "power=7": "white;8",
+      "power=6": "white;9",
+      "power=5": "white;10",
+      "power=4": "white;11",
+      "power=3": "white;12",
+      "power=2": "white;13",
+      "power=1": "white;14",
+      "power=0": "white;15"
+    },
+    "default": "white;15"
+  }
+}

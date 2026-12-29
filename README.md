@@ -1,17 +1,14 @@
 # Lighting Utils
 
-A small Forge 1.20.1 mod made to go with Colorful Lighting: vanilla's tinted glass gets a redstone `power` block state, so a resource pack can give powered and unpowered glass different light. Lighting Utils, Lively Lighting and Colorful Lighting are planned to merge into one mod.
-
-**Requires:** Minecraft 1.20.1, Forge 47.3.10+, on the server **and** every client (see below). No other mod.
-
-## Install
-
-The jar in `mods` on both sides. There is no config.
+A small Forge mod for Minecraft 1.20.1 that lets tinted glass react to redstone. It is made to go with [Colorful Lighting](https://github.com/Camawama/colorful-lighting-sodium).
 
 ## Features
 
-### Redstone-aware tinted glass
-Tinted glass has a `power` state (0 to 15) that follows the strongest redstone signal next to it, updated when a neighbour changes. The glass looks and behaves as before by itself; the state is there for resource packs. With Colorful Lighting, `filters.json` can give each power level its own light, for glass that blocks light until it is powered:
+- Tinted glass has a new block state, `power`, from 0 to 15. It follows the strongest redstone signal next to the glass.
+- With [Colorful Lighting](https://github.com/Camawama/colorful-lighting-sodium), the glass lets more light through the stronger the signal: none without a signal, all of it at 15.
+- Without Colorful Lighting, tinted glass looks and works as usual.
+
+A resource pack can change this in `assets/<namespace>/light/filters.json`, for example to glass that is either shut or open:
 
 ```json
 {
@@ -22,13 +19,14 @@ Tinted glass has a `power` state (0 to 15) that follows the strongest redstone s
 }
 ```
 
-### Both sides or neither
-The extra block states shift the ids of every block state registered after tinted glass, so a client and a server must both have the mod, or neither. A strict network channel (`lightingutils:presence`) makes Forge refuse a login where only one side has it, with a mod-mismatch screen, and the server list marks such a server incompatible.
+## Installation
+
+Lighting Utils needs Forge 47.3.10 or later. Put the jar in the `mods` folder of the server and of every client. A player who doesn't have it can't join a server that does, and the other way around.
 
 ## Building
 
-`./gradlew build` (Java 17, Forge 1.20.1); the jar lands in `build/libs`. The version history is `changelog.txt`.
+You need Java 17. Run `./gradlew build`. The jar is in `build/libs`.
 
-## Licence
+## License
 
-GPL-3.0 (`LICENSE.txt`, credits in `CREDITS.txt`).
+GPL-3.0, see [LICENSE.txt](LICENSE.txt).

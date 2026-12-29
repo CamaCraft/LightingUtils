@@ -1,14 +1,12 @@
-All notable changes to this project will be documented in this file.
+# Changelog
 
-The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
-and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+## [1.0.1] - 2026-12-29
+
+### Added
+- With Colorful Lighting, tinted glass lets more light through the stronger the redstone signal next to it. No resource pack is needed.
 
 ## [1.0.0] - 2026-11-15
 
 ### Added
-- Initial project setup.
-- Vanilla tinted glass has a redstone `power` block state (0 to 15) that follows the strongest
-  signal next to it, for resource packs and Colorful Lighting's `filters.json`.
-- Client and server must both have the mod (it adds block states to vanilla tinted glass): a
-  strict `lightingutils:presence` network channel now refuses a login where only one side has
-  it, instead of letting the client in to a garbled world. `displayTest` is `MATCH_VERSION`.
+- Tinted glass has a redstone `power` block state from 0 to 15 for resource packs. It follows the strongest signal next to the glass.
+- The server and every client need the mod. The connection is refused if only one of them has it.
